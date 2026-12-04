@@ -7,7 +7,7 @@ Aplicação local para gerenciar produtos, estoque, pedidos e resultados finance
 - Requer Node.js 22.13 ou superior.
 - Na pasta do projeto, execute `npm start`.
 - Abra `http://localhost:3001`.
-- O banco de dados ativo é `database/CF.sqlite`.
+- O banco de dados ativo é `docs/database/CF.sqlite`.
 
 O servidor inicializa e atualiza o esquema SQLite automaticamente, preservando os produtos, usuários e pedidos já existentes. Os registros antigos são associados à loja CF; custos que não foram registrados anteriormente permanecem desconhecidos.
 
@@ -54,8 +54,8 @@ As páginas administrativas filtram os dados pela loja autenticada. O SQLite loc
 
 ## Pastas
 
-- `pages/`: vitrine, login, cadastro e painel.
-- `css/`: estilos responsivos e modo escuro.
-- `js/`: vitrine, autenticação e dashboard.
-- `server/`: API HTTP, validação e regras de negócio.
-- `database/`: esquema SQLite e banco ativo.
+- `docs/pages/`: vitrine, login, cadastro e painel.
+- `docs/css/`: estilos responsivos e modo escuro.
+- `docs/js/`: vitrine, autenticação e dashboard.
+- `docs/server/`: API HTTP, validação e regras de negócio.
+- `docs/database/`: esquema SQLite e banco ativo.
