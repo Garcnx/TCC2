@@ -20,7 +20,7 @@ async function submitCustomer(url, body, button) {
     });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || 'Não foi possível concluir a solicitação.');
-    window.location.replace(`/?loja=${encodeURIComponent(storeSlug)}`);
+    window.location.replace(`../index.html?loja=${encodeURIComponent(storeSlug)}`);
   } catch (error) {
     showMessage(error.message);
   } finally {
@@ -53,6 +53,6 @@ if (loginForm) {
 fetch('/api/customer/me', {credentials: 'same-origin'})
   .then(response => response.json())
   .then(result => {
-    if (result.customer) window.location.replace(`/?loja=${encodeURIComponent(storeSlug)}`);
+    if (result.customer) window.location.replace(`../index.html?loja=${encodeURIComponent(storeSlug)}`);
   })
   .catch(() => showMessage('Não foi possível verificar a sessão.'));

@@ -44,7 +44,7 @@ if (loginForm) {
     submitAuth('/api/auth/login', {
       identifier: document.getElementById('loginIdentifier').value.trim(),
       password: document.getElementById('loginPassword').value
-    }, loginForm.querySelector('button[type="submit"]'), '/admin');
+    }, loginForm.querySelector('button[type="submit"]'), './admin.html');
   });
 }
 
@@ -57,13 +57,13 @@ if (registerForm) {
       username: document.getElementById('registerUsername').value.trim(),
       email: document.getElementById('registerEmail').value.trim(),
       password: document.getElementById('registerPassword').value
-    }, registerForm.querySelector('button[type="submit"]'), '/admin');
+    }, registerForm.querySelector('button[type="submit"]'), './admin.html');
   });
 }
 
 fetch('/api/auth/me', {credentials: 'same-origin'})
   .then(response => response.json())
   .then(result => {
-    if (result.user) window.location.replace('/admin');
+    if (result.user) window.location.replace('./admin.html');
   })
   .catch(() => showAuthMessage('Não foi possível verificar a sessão. Atualize a página ou reinicie o servidor.'));

@@ -54,7 +54,7 @@ async function requestJSON(url, options) {
     if (response.ok) throw new Error('O servidor retornou uma resposta inválida.');
   }
   if (!response.ok) {
-    if (response.status === 401) window.location.replace('/login');
+    if (response.status === 401) window.location.replace('./login.html');
     throw new Error(payload.error || `A solicitação falhou (HTTP ${response.status}).`);
   }
   return payload;
@@ -173,7 +173,7 @@ function renderAccount(user) {
   document.getElementById('profileEmail').value = user.email;
   document.getElementById('accountStoreName').textContent = user.store.name;
   document.getElementById('adminStoreName').textContent = user.store.name;
-  const storeUrl = `/?loja=${encodeURIComponent(user.store.slug)}`;
+  const storeUrl = `../index.html?loja=${encodeURIComponent(user.store.slug)}`;
   document.getElementById('storefrontLink').href = storeUrl;
   document.getElementById('accountStoreLink').href = storeUrl;
   document.getElementById('accountStoreLink').textContent = `Abrir ${user.store.name}`;
@@ -451,7 +451,7 @@ profileForm.addEventListener('submit', async event => {
 document.getElementById('logoutButton').addEventListener('click', async () => {
   try {
     await requestJSON('/api/auth/logout', {method: 'POST', body: '{}'});
-    window.location.replace('/login');
+    window.location.replace('./login.html');
   } catch (error) {
     setMessage(accountMessage, error.message);
   }
@@ -461,7 +461,7 @@ async function initialize() {
   try {
     const result = await requestJSON('/api/auth/me');
     if (!result.user || result.user.role !== 'admin') {
-      window.location.replace('/login');
+      window.location.replace('./login.html');
       return;
     }
     renderAccount(result.user);

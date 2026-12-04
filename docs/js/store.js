@@ -34,21 +34,21 @@ function saveCustomerRegistration() {
   } catch {
     // A navegacao pode continuar quando o navegador bloqueia o armazenamento local.
   }
+}
 
-  async function loadCustomerSession() {
-    try {
-      const response = await fetch('/api/customer/me', {credentials: 'same-origin'});
-      const payload = await response.json();
-      if (!payload.customer) return;
-      document.getElementById('customerName').value = payload.customer.name || '';
-      document.getElementById('customerEmail').value = payload.customer.email || '';
-      document.getElementById('customerPhone').value = payload.customer.phone || '';
-      const accountLink = document.getElementById('customerAccountLink');
-      accountLink.textContent = `Olá, ${payload.customer.name.split(' ')[0]}`;
-      accountLink.href = `/?loja=${encodeURIComponent(storeSlug)}#catalog`;
-    } catch {
-      // A loja continua acessivel mesmo sem verificar a sessao do cliente.
-    }
+async function loadCustomerSession() {
+  try {
+    const response = await fetch('/api/customer/me', {credentials: 'same-origin'});
+    const payload = await response.json();
+    if (!payload.customer) return;
+    document.getElementById('customerName').value = payload.customer.name || '';
+    document.getElementById('customerEmail').value = payload.customer.email || '';
+    document.getElementById('customerPhone').value = payload.customer.phone || '';
+    const accountLink = document.getElementById('customerAccountLink');
+    accountLink.textContent = `Olá, ${payload.customer.name.split(' ')[0]}`;
+    accountLink.href = `./index.html?loja=${encodeURIComponent(storeSlug)}#catalog`;
+  } catch {
+    // A loja continua acessivel mesmo sem verificar a sessao do cliente.
   }
 }
 
